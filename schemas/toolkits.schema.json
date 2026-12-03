@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/maincreate/main-marketplace/blob/main/schemas/toolkits.schema.json",
+  "$id": "https://github.com/maincreate/main-toolbox/blob/main/schemas/toolkits.schema.json",
   "title": "Main{Create} Toolkit Catalog",
   "description": "Declarative versioned toolkit catalog. Executable commands and installer hooks are forbidden.",
   "type": "array",

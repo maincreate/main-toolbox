@@ -340,7 +340,7 @@
         "constraints": [
           "A build runner and a firmware deployment runner may be different machines; pass a signed artifact manifest between them.",
           "Register GitHub labels only after the exact version and capability are verified on that runner.",
-          "The current ESP-IDF build adapter is partial until it enforces the marketplace-selected installed version."
+          "The current ESP-IDF build adapter is partial until it enforces the toolbox-selected installed version."
         ],
         "installers": [
           {
@@ -676,7 +676,7 @@
         "constraints": [
           "A build runner and a firmware deployment runner may be different machines; pass a signed artifact manifest between them.",
           "Register GitHub labels only after the exact version and capability are verified on that runner.",
-          "The current ESP-IDF build adapter is partial until it enforces the marketplace-selected installed version."
+          "The current ESP-IDF build adapter is partial until it enforces the toolbox-selected installed version."
         ],
         "installers": [
           {

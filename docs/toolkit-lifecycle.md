@@ -2,11 +2,11 @@
 
 ## Ownership boundaries
 
-- **main-marketplace** owns declarative toolkit metadata: exact versions, upstream provenance, supported builder OS/architecture combinations, target device profiles, artifact types, capabilities, limitations and cleanup guidance.
+- **main-toolbox** owns declarative toolkit metadata: exact versions, upstream provenance, supported builder OS/architecture combinations, target device profiles, artifact types, capabilities, limitations and cleanup guidance.
 - **main-platform** owns policy, compatibility resolution, installation orchestration, builder inventory, GitHub runner labels, job scheduling, artifact handoff, approval UX and audit.
 - **main-builders** owns reviewed, version-pinned installers, validators, build adapters, device deployment, object-specific backup/restore and cleanup executors.
 
-Marketplace records MUST NOT contain shell commands, scripts, executable hooks, arbitrary URLs supplied by users, or privileged implementation details. A `recipeId` or `capabilityId` references a reviewed implementation; it is not executable by itself.
+Toolbox records MUST NOT contain shell commands, scripts, executable hooks, arbitrary URLs supplied by users, or privileged implementation details. A `recipeId` or `capabilityId` references a reviewed implementation; it is not executable by itself.
 
 ## Separate the host, toolkit, artifact and target device
 
@@ -55,7 +55,7 @@ Each version declares six lifecycle stages:
 
 ### ESP-IDF: firmware objects
 
-Current upstream stable ESP-IDF is `6.1.1`; keep `5.5.6` as a selectable older version for existing projects. The catalog includes both exact versions. The release roadmap lists later `6.1.2` planning, but the `v6.1.2` GitHub release tag is not published; do not install an unreleased version. The marketplace pins EIM CLI `0.21.1` and its official SHA-256-verified Linux ARM64 and x64 archives.
+Current upstream stable ESP-IDF is `6.1.1`; keep `5.5.6` as a selectable older version for existing projects. The catalog includes both exact versions. The release roadmap lists later `6.1.2` planning, but the `v6.1.2` GitHub release tag is not published; do not install an unreleased version. The toolbox pins EIM CLI `0.21.1` and its official SHA-256-verified Linux ARM64 and x64 archives.
 
 ESP-IDF builds a complete firmware bundle for the selected ESP32 family: bootloader, partition table, application, declared data partitions, and a merged full firmware image where appropriate. The deployment operation flashes that firmware bundle to a matching chip. Backup/restore apply to ESP32 firmware-image objects, not generic peripherals or external device state.
 

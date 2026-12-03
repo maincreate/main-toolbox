@@ -43,7 +43,7 @@ for(const toolkit of toolkits)for(const version of toolkit.versions||[]){
  if(["available","pilot"].includes(version.lifecycle?.install?.state)&&!version.lifecycle.install.capabilityId)
   throw new Error("Install lifecycle must reference a reviewed platform capability: "+toolkit.id+"@"+version.version);
  if(!lifecycle.every(stage=>version.lifecycle?.[stage]))throw new Error("Incomplete lifecycle: "+toolkit.id+"@"+version.version);
- if(version.components?.installCommand)throw new Error("Executable installer commands are forbidden in marketplace metadata");
+ if(version.components?.installCommand)throw new Error("Executable installer commands are forbidden in toolbox metadata");
  for(const installer of version.installers||[]){
   if(!/^[a-f0-9]{64}$/i.test(installer.sha256))throw new Error("Invalid installer checksum: "+toolkit.id+"@"+version.version);
   if(!installer.source?.startsWith("https://"))throw new Error("Installer source must use HTTPS: "+toolkit.id+"@"+version.version);
@@ -59,4 +59,4 @@ if(!androidVersion.compatibility.build.some(t=>t.os==="linux"&&t.architecture===
  throw new Error("Android SDK Linux x64 build target is missing");
 if(!adb.versions[0].compatibility.deploy.some(t=>t.os==="linux"&&t.architecture==="arm64"&&t.status==="supported"))
  throw new Error("Android ADB Linux ARM64 deployment target is missing");
-console.log("Marketplace toolkit and Android device catalogs validated.");
+console.log("Toolbox toolkit and Android device catalogs validated.");

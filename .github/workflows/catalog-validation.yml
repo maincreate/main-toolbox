@@ -1,4 +1,4 @@
-name: Marketplace catalog validation
+name: Toolbox catalog validation
 on:
   pull_request:
     branches: [main]

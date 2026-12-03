@@ -1,4 +1,4 @@
-# Main{Create} marketplace
+# Main{Create} toolbox
 
 The official builder catalog contains versioned toolkit profiles in `registry/toolkits.json`, ESP32 hardware-to-SDK compatibility in `registry/microcontrollers.json`, and Android device target profiles in `registry/android-devices.json`. Toolkit profiles are validated against `schemas/toolkits.schema.json`; Android target profiles are validated against `schemas/android-devices.schema.json`.
 

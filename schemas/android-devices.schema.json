@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/maincreate/main-marketplace/blob/main/schemas/android-devices.schema.json",
+  "$id": "https://github.com/maincreate/main-toolbox/blob/main/schemas/android-devices.schema.json",
   "title": "Main{Create} Android Device Targets",
   "type": "object",
   "required": [
