@@ -21,3 +21,7 @@ jobs:
         run: |
           npm install --no-save ajv@8 ajv-formats@3
           node scripts/validate-catalog.mjs
+      - name: Compile and test portable pointer protocol
+        run: |
+          cc -std=c11 -Wall -Wextra -Werror -Icomponents/maincreate_input/include components/maincreate_input/mc_touch.c components/maincreate_input/mc_input_protocol.c components/maincreate_input/tests/test_touch.c -o /tmp/maincreate-touch-test
+          /tmp/maincreate-touch-test

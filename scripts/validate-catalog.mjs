@@ -6,6 +6,12 @@ const read=path=>JSON.parse(readFileSync(new URL("../"+path,import.meta.url),"ut
 const ajv=new Ajv2020({allErrors:true,strict:false});
 addFormats(ajv);
 const toolkits=read("registry/toolkits.json");
+const groupDefinitions=read("registry/capability-groups.json");
+const groupIds=new Set(),levels=new Set();
+for(const group of groupDefinitions){
+ if(!/^[a-z][a-z0-9-]*$/.test(group.id)||!group.name||!Number.isSafeInteger(group.level)||group.level<1||groupIds.has(group.id)||levels.has(group.level))throw new Error("Invalid capability group definition");
+ groupIds.add(group.id);levels.add(group.level);
+}
 const devices=read("registry/android-devices.json");
 const toolkitSchema=read("schemas/toolkits.schema.json");
 const deviceSchema=read("schemas/android-devices.schema.json");
@@ -43,12 +49,10 @@ for(const toolkit of toolkits)for(const version of toolkit.versions||[]){
  if(["available","pilot"].includes(version.lifecycle?.install?.state)&&!version.lifecycle.install.capabilityId)
   throw new Error("Install lifecycle must reference a reviewed platform capability: "+toolkit.id+"@"+version.version);
  if(!lifecycle.every(stage=>version.lifecycle?.[stage]))throw new Error("Incomplete lifecycle: "+toolkit.id+"@"+version.version);
- const groupIds=new Set(),levels=new Set();
- for(const group of version.capabilityGroups||[]){
-  if(groupIds.has(group.id)||levels.has(group.level)||!group.components.some(c=>c.required))throw new Error("Invalid or duplicate capability group: "+toolkit.id+"@"+version.version+" "+group.id);
-  groupIds.add(group.id);levels.add(group.level);
-  const componentIds=new Set();
-  for(const c of group.components){if(componentIds.has(c.id)||c.validation==="validated"&&!c.capabilityIds.length)throw new Error("Invalid capability component: "+c.id);componentIds.add(c.id);}
+ const componentIds=new Set();
+ for(const c of version.runtimeComponents||[]){
+  if(componentIds.has(c.id)||!groupIds.has(c.group)||c.validation==="validated"&&!c.capabilityIds.length)throw new Error("Invalid capability component: "+c.id);
+  componentIds.add(c.id);
  }
  if(version.components?.installCommand)throw new Error("Executable installer commands are forbidden in toolbox metadata");
  for(const installer of version.installers||[]){

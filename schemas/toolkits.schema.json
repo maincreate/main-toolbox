@@ -527,7 +527,7 @@
                 }
               }
             },
-            "capabilityGroups": {
+            "runtimeComponents": {
               "type": "array",
               "items": {
                 "type": "object",
@@ -535,8 +535,11 @@
                 "required": [
                   "id",
                   "name",
-                  "level",
-                  "components"
+                  "policy",
+                  "validation",
+                  "capabilityIds",
+                  "required",
+                  "group"
                 ],
                 "properties": {
                   "id": {
@@ -547,61 +550,62 @@
                     "type": "string",
                     "minLength": 1
                   },
-                  "level": {
-                    "type": "integer",
-                    "minimum": 1
+                  "policy": {
+                    "enum": [
+                      "required",
+                      "preferred",
+                      "optional"
+                    ]
                   },
-                  "components": {
+                  "validation": {
+                    "enum": [
+                      "planned",
+                      "pilot",
+                      "validated"
+                    ]
+                  },
+                  "capabilityIds": {
                     "type": "array",
-                    "minItems": 1,
+                    "uniqueItems": true,
                     "items": {
-                      "type": "object",
-                      "additionalProperties": false,
-                      "required": [
-                        "id",
-                        "name",
-                        "policy",
-                        "validation",
-                        "capabilityIds",
-                        "required"
-                      ],
-                      "properties": {
-                        "id": {
-                          "type": "string",
-                          "pattern": "^[a-z][a-z0-9-]*$"
-                        },
-                        "name": {
-                          "type": "string",
-                          "minLength": 1
-                        },
-                        "policy": {
-                          "enum": [
-                            "required",
-                            "preferred",
-                            "optional"
-                          ]
-                        },
-                        "validation": {
-                          "enum": [
-                            "planned",
-                            "pilot",
-                            "validated"
-                          ]
-                        },
-                        "capabilityIds": {
-                          "type": "array",
-                          "uniqueItems": true,
-                          "items": {
-                            "type": "string",
-                            "pattern": "^[a-z][a-z0-9_.]+$"
-                          }
-                        },
-                        "required": {
-                          "type": "boolean"
-                        },
-                        "note": {
-                          "type": "string",
-                          "maxLength": 600
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_.]+$"
+                    }
+                  },
+                  "required": {
+                    "type": "boolean"
+                  },
+                  "note": {
+                    "type": "string",
+                    "maxLength": 600
+                  },
+                  "group": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]*$"
+                  },
+                  "implementation": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "id",
+                      "version",
+                      "path",
+                      "dependencies"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "version": {
+                        "type": "string"
+                      },
+                      "path": {
+                        "type": "string"
+                      },
+                      "dependencies": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
                         }
                       }
                     }
