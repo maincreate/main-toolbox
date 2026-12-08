@@ -19,3 +19,27 @@ mc_input_result_t mc_input_command(mc_touch_t *s,const char *line,size_t len,uin
  if(s->active||s->release_pending)return MC_INPUT_BUSY;
  return mc_touch_begin(s,a[0],a[1],a[2],a[3],a[4],now)?MC_INPUT_ACCEPTED:MC_INPUT_INVALID;
 }
+
+static void send_text(mc_input_send_t send,void *context,const char *text){
+ if(send)send(text,strlen(text),context);
+}
+void mc_input_dispatch(mc_touch_t *s,const char *line,size_t len,uint32_t now,mc_input_send_t send,void *context){
+ if(!s||!s->width||!s->height||!line||!send||len>96||!len)return;
+ if(line[len-1]=='\n')len--;
+ if(len&&line[len-1]=='\r')len--;
+ if(len==42&&!memcmp(line,"MC1 HELLO ",10)){
+  for(size_t i=10;i<len;i++)if(!((line[i]>='0'&&line[i]<='9')||(line[i]>='a'&&line[i]<='f'))){send_text(send,context,"MC1 INVALID\n");return;}
+  char response[43];memcpy(response,"MC1 READY ",10);memcpy(response+10,line+10,32);response[42]='\n';send(response,sizeof(response),context);return;
+ }
+ mc_input_result_t result=mc_input_command(s,line,len,now);
+ switch(result){
+ case MC_INPUT_ACCEPTED:send_text(send,context,"MC1 ACCEPTED\n");break;
+ case MC_INPUT_BUSY:send_text(send,context,"MC1 BUSY\n");break;
+ default:send_text(send,context,"MC1 INVALID\n");break;
+ }
+}
+bool mc_input_read(mc_touch_t *s,uint32_t now,mc_touch_sample_t *out,mc_input_send_t send,void *context){
+ if(!mc_touch_sample(s,now,out))return false;
+ if(!out->pressed)send_text(send,context,"MC1 COMPLETE\n");
+ return true;
+}

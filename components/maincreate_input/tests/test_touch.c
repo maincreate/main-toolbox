@@ -2,6 +2,9 @@
 #include <string.h>
 #include "mc_input_protocol.h"
 #define CMD(s,t) mc_input_command(&state,s,strlen(s),t)
+static char response[128];static unsigned responses;
+static void sink(const char *line,size_t len,void *context){(void)context;assert(len<sizeof(response));memcpy(response,line,len);response[len]='\0';responses++;}
+#define DISPATCH(s,t) mc_input_dispatch(&state,s,strlen(s),t,sink,0)
 int main(void){
  mc_touch_t state;mc_touch_sample_t sample;
  assert(mc_touch_init(&state,480,480));
@@ -21,5 +24,15 @@ int main(void){
  assert(CMD("MC1 CANCEL",0)==MC_INPUT_ACCEPTED);
  assert(mc_touch_sample(&state,0,&sample)&&!sample.pressed);
  assert(!mc_touch_sample(&state,1,&sample));
+ DISPATCH("MC1 HELLO 0123456789abcdef0123456789abcdef\n",0);
+ assert(!strcmp(response,"MC1 READY 0123456789abcdef0123456789abcdef\n"));
+ DISPATCH("MC1 HELLO x123456789abcdef0123456789abcdef",0);
+ assert(!strcmp(response,"MC1 INVALID\n"));
+ DISPATCH("MC1 TOUCH 1 1 1 1 100",100);
+ assert(!strcmp(response,"MC1 ACCEPTED\n"));
+ unsigned before=responses;
+ assert(mc_input_read(&state,100,&sample,sink,0)&&sample.pressed&&responses==before);
+ assert(mc_input_read(&state,200,&sample,sink,0)&&!sample.pressed&&!strcmp(response,"MC1 COMPLETE\n"));
+ assert(!mc_input_read(&state,201,&sample,sink,0)&&responses==before+1);
  return 0;
 }
